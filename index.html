@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Druck Galerie – 3D Druck Produkte</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main-color: #6c63ff;
+      --bg-color: #0f1220;
+      --card-bg: #171a2e;
+      --text-color: #ffffff;
+      --muted-text: #b5b8ff;
+      --price-color: #b5b8ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #0f1220, #0b0d1a);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(circle at top, #1c1f3a, #0f1220);
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      animation: fadeDown 1.2s ease;
+    }
+
+    header p {
+      max-width: 700px;
+      font-size: 1.2rem;
+      color: var(--muted-text);
+      animation: fadeUp 1.2s ease;
+    }
+
+    .cta {
+      margin-top: 0;
+      padding: 1rem 2.5rem;
+      background: var(--main-color);
+      color: #fff;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .cta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(108, 99, 255, 0.35);
+      background: #7b74ff;
+    }
+
+    section {
+      padding: 5rem 8%;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #222;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-content h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-content .price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--price-color);
+    }
+
+    .custom {
+      background: linear-gradient(135deg, #1c1f3a, #14162b);
+      border-radius: 30px;
+      padding: 4rem;
+      text-align: center;
+    }
+
+    .custom p {
+      max-width: 800px;
+      margin: 0 auto;
+      color: var(--muted-text);
+      font-size: 1.1rem;
+    }
+
+    footer {
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.5rem; }
+      section { padding: 4rem 5%; }
+      .custom { padding: 2.5rem; }
+    }
+    .contact-icons{
+  display:flex;
+  justify-content:center;
+  gap:1.5rem;
+  margin-top:2rem;
+}
+
+.contact-btn{
+  width:70px;
+  height:70px;
+  background:#1f2342;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .35s ease, box-shadow .35s ease;
+}
+
+.contact-btn img{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  transition:transform .35s ease;
+}
+
+.contact-btn:hover{
+  transform:scale(1.15);
+  box-shadow:0 18px 40px rgba(0,0,0,.5);
+}
+
+.contact-btn:hover img{
+  transform:scale(1.15);
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Druck Galerie</h1>
+  <p>Hochwertige 3D-gedruckte Produkte – modern, individuell und mit Leidenschaft gefertigt. Entdecke unsere Galerie oder beauftrage dein ganz persönliches Projekt.</p>
+  <div style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin-top:2rem;">
+    <a href="#gallery" class="cta">Zu den Produkten</a>
+    <a href="#custom-order" class="cta" style="background:var(--main-color);">Personalisierter Druckauftrag</a>
+    <a href="#order" class="cta" style="background:#2b2f55;">Bestellung & Kontakt</a>
+  </div>
+</header>
+
+<section id="gallery">
+  <p style="text-align:center; max-width:700px; margin:0 auto 3rem; color:var(--muted-text);">
+    Wähle eines unserer fertigen 3D-gedruckten Produkte oder nutze die Artikelnummer zur schnellen Bestellung per Mail oder Instagram.
+  </p>
+  <h2 class="section-title">Produkt Galerie</h2>
+  <div class="gallery">
+
+    <!-- PREIS HIER EINFACH ÄNDERN -->
+    <!-- Beispiel: const price = "19,99 €" -->
+
+    <!-- BILD 1–20 (src einfach austauschen) -->
+    
+    <!-- START CARDS -->
+    
+    <!-- Du kannst src="bild1.jpg" etc. verwenden -->
+    
+    <script>
+      const products = [
+   { name: "Osterdekoration", price: "7.99 €", img: "bild1.jpg" },
+{ name: "Flexibler Oktopus", price: "6.99 €", img: "bild2.jpg" },
+{ name: "Kleiderhaken", price: "7.99 €", img: "bild3.jpg" },
+{ name: "Osterhase", price: "6.99 €", img: "bild4.jpg" },
+{ name: "Etui in Stiftform", price: "12.99 €", img: "bild5.jpg" },
+{ name: "Übungs-Butterfly (Attrappe)", price: "11.99 €", img: "bild6.jpg" },
+{ name: "Batterienhalter", price: "8.99 €", img: "bild7.jpg" },
+{ name: "Tütenschließer mit Schraubverschluss", price: "9.99 €", img: "bild8.jpg" },
+{ name: "Teddyfigur", price: "5.99 €", img: "bild9.jpg" },
+{ name: "Auto-Handyhalter", price: "9.99 €", img: "bild10.jpg" },
+{ name: "Universalhalter", price: "10.99 €", img: "bild11.jpg" },
+{ name: "Elefant mit Herz", price: "9.99 €", img: "bild12.jpg" },
+{ name: "Besteckhalter", price: "7.99 €", img: "bild13.jpg" },
+{ name: "Getränkeuntersetzer", price: "10.99 €", img: "bild14.jpg" },
+{ name: "Dosenschließer", price: "3.99 €", img: "bild15.jpg" },
+{ name: "Zahnbürsten-Hygieneschutz", price: "6.99 €", img: "bild16.jpg" },
+{ name: "Schlüsselhalter inkl. Auto", price: "10.99 €", img: "bild17.jpg" },
+{ name: "Auto-Lufterfrischer", price: "26.99 €", img: "bild18.jpg" },
+{ name: "Handtuchhalter", price: "7.99 €", img: "bild19.jpg" },
+{ name: "Produkt Ihrer Wahl", price: "??? €", img: "bild20.jpg" }
+
+      ];
+
+      products.forEach((p, i) => {
+        document.write(`
+          <div class="card">
+            <img src="${p.img}" alt="${p.name}">
+            <div class="card-content">
+              <h3>${p.name} (#${i + 1})</h3>
+              <div class="price">${p.price}</div>
+            </div>
+          </div>
+        `);
+      });
+    </script>
+
+  </div>
+</section>
+
+<section id="custom-order">
+  <div class="custom">
+    <h2 class="section-title">Individuelle 3D-Druck Aufträge</h2>
+    <p>
+      Du hast eine eigene Idee? Kein Problem! Bei <strong>Druck Galerie</strong> kannst du mir jederzeit einen individuellen Auftrag geben.
+      Egal ob Prototyp, Ersatzteil, Deko oder ein komplett neues Design – ich fertige dein 3D-Druck Projekt speziell nach deinen Wünschen an.
+      Kontaktiere mich einfach und wir besprechen alles Weitere.
+    </p>
+  </div>
+</section>
+
+<section id="order">
+  <h2 class="section-title">So bestellst du bei Druck Galerie</h2>
+  <div class="custom">
+    <p>
+      🛒 <strong>Produkte aus der Galerie:</strong><br>
+      Schreibe mir auf <strong>Instagram</strong> oder per <strong>Mail</strong> mit der <strong>Artikelnummer</strong> (z. B. Produkt #5) und der <strong>gewünschten Anzahl</strong>.
+      <br><br>
+      🖨️ <strong>Personalisierte Druckaufträge:</strong><br>
+      Hast du eine eigene Idee oder ein spezielles Projekt? Dann schreib mir einfach direkt auf per Insta oder Mail.
+      Gemeinsam besprechen wir Design, Maße, Material und Preis.
+      <br><br>
+      ❓ <strong>Fragen?</strong><br>
+      Auch bei Fragen oder Unsicherheiten kannst du mich jederzeit kontaktieren.
+      <br><br>
+      📱 <strong>Kontakt:</strong><br>
+      📩 <strong>Bestellung & Kontakt:</strong><br>
+      Bitte kontaktieren Sie <strong>Druck Galerie</strong> per E-Mail oder Instagram, um Bestellungen aufzugeben oder Fragen zu stellen.
+      <br><br>
+      <div class="contact-icons">
+  <a href="mailto:beispiel@gmail.com" class="contact-btn">
+    <img src="mail.png" alt="Mail">
+  </a>
+
+  <a href="https://instagram.com/print._.gallery" target="_blank" class="contact-btn">
+    <img src="insta.png" alt="Instagram">
+  </a>
+
+  <a href="https://www.tiktok.com/@print.gallery3" target="_blank" class="contact-btn">
+    <img src="tiktok.png" alt="TikTok">
+  </a>
+</div>
+
+
+    </p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Druck Galerie – 3D Druck mit Präzision & Kreativität
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.card').forEach(card => {
+    observer.observe(card);
+  });
+</script>
+
+<script>
+  // Smooth Scroll für interne Links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
